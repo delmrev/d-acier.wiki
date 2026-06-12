@@ -34,3 +34,5 @@ are routed to the corresponding service.
 `channelId` is not equivalent to a service ID. The same service may use
 different channel IDs after reconnecting. Clients appear to increment the
 channel ID after reconnects instead of reusing the old value.
+
+Channel 0 is named as `Greetings`
