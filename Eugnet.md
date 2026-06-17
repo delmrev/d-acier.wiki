@@ -12,27 +12,28 @@ Base packet structure:
 ```c
 struct BasePacket {
     uint8 opcode;
-    uint32 channelId;
+    uint32 tunnelId;
+    byte[] data;
 }
 ```
 
-### Channel ID
+### Tunnel ID
 
-`channelId` is a client-assigned logical tunnel identifier.
+`tunnelId` is a client-assigned logical tunnel identifier.
 
 The server does not assign channel IDs. Instead, the client selects a free
-`channelId` and binds it to a service by sending a `CreateTunnel` packet.
+`tunnelId` and binds it to a service by sending a `CreateTunnel` packet.
 
 Example:
 
-- `channelId = 1`, service name = `"mms"`
-- `channelId = 2`, service name = `"friend"`
+- `tunnelId = 1`, service name = `"mms"`
+- `tunnelId = 2`, service name = `"friend"`
 
-After a successful bind, all `TransferData` packets using that `channelId`
+After a successful bind, all `TransferData` packets using that `tunnelId`
 are routed to the corresponding service.
 
-`channelId` is not equivalent to a service ID. The same service may use
+`tunnelId` is not equivalent to a service ID. The same service may use
 different channel IDs after reconnecting. Clients appear to increment the
 channel ID after reconnects instead of reusing the old value.
 
-Channel 0 is named as `Greetings`
+Tunnel 0 is named as `Greetings` and is used to authenticate clients
