@@ -21,7 +21,7 @@ struct BasePacket {
 
 `tunnelId` is a client-assigned logical tunnel identifier.
 
-The server does not assign channel IDs. Instead, the client selects a free
+The server does not assign tunnel IDs. Instead, the client selects a free
 `tunnelId` and binds it to a service by sending a `CreateTunnel` packet.
 
 Example:
