@@ -7,7 +7,6 @@
 | 0x65 | e | unk | Server → Client |
 | 0x66   | f | TransferData  | Bidirectional    | Carry service-specific payload data.         |
 | 0x67   | g | CloseTunnel   | Bidirectional    | Close Tunnel |
-| 0x7A   |  | EmergencyDisconnect| Client → Server | Emergency disconnect when the game does not provide for such a disconnect (crash) |
 
 F opcodes:
 | Opcode | Name           |PayloadType|Purpose                                      |
