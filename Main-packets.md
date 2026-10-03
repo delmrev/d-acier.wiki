@@ -27,7 +27,7 @@ The packet comes in two formats, client and server, but follows the structure of
 struct BasePacket {
     uint8 opcode;
     uint32 tunnelId;
-    byte[] data;
+    uint8[] data;
 }
 ```
 ### Example client:
@@ -64,8 +64,8 @@ struct DataPacket {
     uint8 opcode;
     uint32 tunnelId;
     uint16 payloadLength
-    byte payloadOpcode
-    byte[] payload
+    uint8 payloadOpcode
+    uint8[] payload
 }
 ```
 ### Example:
